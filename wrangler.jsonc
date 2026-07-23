@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "allenhoem-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [{ "name": "ALLENHOEM_MCP", "class_name": "AllenHoemMCP" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AllenHoemMCP"] }],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "2bc85e810484488eb740611f403c6a85"
+    }
+  ]
+}
