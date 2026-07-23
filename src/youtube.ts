@@ -21,7 +21,10 @@ export interface Transcript {
 // captions.playerCaptionsTracklistRenderer. Cloud/datacenter IPs get 429'd on the
 // watch-page HTML far more than on these client APIs, and the ANDROID client is the
 // most tolerant, so we try ANDROID → WEB → watch-page scrape in order.
-const INNERTUBE_KEY = ""; // public web key
+// YouTube's public web InnerTube key (the `AIza…` value embedded in youtube.com's
+// own watch-page HTML — not a private credential). Left blank so this public repo
+// carries no key-shaped literal; supply it via env when reviving this deferred tool.
+const INNERTUBE_KEY = ""; // e.g. env.YOUTUBE_INNERTUBE_KEY
 const CLIENTS = [
   {
     name: "ANDROID",
